@@ -117,7 +117,7 @@ const Hero = () => {
                 <div className="font-mono text-2xl sm:text-3xl font-medium text-ink tracking-tight">
                   05
                 </div>
-                <div className="text-xs text-ink-muted mt-1">Live interactive demos</div>
+                <div className="text-xs text-ink-muted mt-1">Shipped web apps</div>
               </div>
               <div className="border-l border-hairline pl-4">
                 <div className="font-mono text-2xl sm:text-3xl font-medium text-ink tracking-tight">
