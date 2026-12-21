@@ -1,3 +1,111 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #F6F4EF;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #ECE8DF;
+    --border-hairline: #DDD7CA;
+    --ink-primary: #141413;
+    --ink-secondary: #57534E;
+    --ink-muted: #78716C;
+    --accent: #D94E28;
+    --accent-hover: #BF3E1B;
+    --spotlight: rgba(217, 78, 40, 0.08);
+    --grid-line: rgba(20, 20, 19, 0.045);
+  }
+
+  .dark {
+    --bg-canvas: #0D0D0C;
+    --bg-surface: #151513;
+    --bg-subtle: #1E1D1A;
+    --border-hairline: #2A2824;
+    --ink-primary: #F4F1EA;
+    --ink-secondary: #A8A29E;
+    --ink-muted: #78716C;
+    --accent: #F0643E;
+    --accent-hover: #FF7A56;
+    --spotlight: rgba(240, 100, 62, 0.11);
+    --grid-line: rgba(244, 241, 234, 0.04);
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle architectural blueprint dot/hairline grid */
+.bg-architectural {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* SpotlightCard cursor sheen (Magic UI / 21st.dev pattern) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    480px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
+    var(--spotlight),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Marquee edge fade mask (Magic UI pattern) */
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.marquee-track:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-content {
+    animation: none !important;
+  }
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

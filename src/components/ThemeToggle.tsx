@@ -8,13 +8,15 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+      type="button"
+      className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-secondary hover:border-ink/40 hover:text-ink transition-all duration-200 active:scale-95"
       aria-label="Toggle theme"
+      title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
     >
       {theme === 'light' ? (
-        <Moon className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+        <Moon className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
       ) : (
-        <Sun className="w-5 h-5 text-gray-400" />
+        <Sun className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
       )}
     </button>
   );

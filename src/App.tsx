@@ -6,12 +6,14 @@ import Projects from './components/sections/Projects';
 import Skills from './components/sections/Skills';
 import Contact from './components/sections/Contact';
 import Footer from './components/layout/Footer';
+import { ScrollProgress } from './components/ui/ScrollProgress';
 import { ThemeProvider } from './context/ThemeContext';
 
 function App() {
   return (
     <ThemeProvider>
-      <div className="relative bg-white dark:bg-gray-900 transition-colors">
+      <div className="relative min-h-screen bg-canvas text-ink transition-colors duration-300">
+        <ScrollProgress />
         <Navbar />
         <main>
           <Hero />

@@ -1,68 +1,145 @@
-import React from 'react';
-import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Menu, X, Github, Linkedin, ArrowUpRight } from 'lucide-react';
 import ThemeToggle from '../ThemeToggle';
 
+const navLinks = [
+  { href: '#about', index: '01', label: 'About' },
+  { href: '#projects', index: '02', label: 'Work' },
+  { href: '#skills', index: '03', label: 'Stack' },
+  { href: '#contact', index: '04', label: 'Contact' },
+];
+
 const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <nav className="fixed w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm z-50 shadow-sm transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
-            <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              NC
-            </span>
-          </div>
-          
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-center space-x-8">
-              <a href="#home" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
-              <a href="#about" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
-              <a href="#projects" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a>
-              <a href="#skills" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Skills</a>
-              <a href="#contact" className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
-            </div>
-          </div>
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-canvas/85 backdrop-blur-md border-b border-hairline'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
+      <nav
+        aria-label="Primary"
+        className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
+      >
+        {/* Editorial Monogram */}
+        <a
+          href="#home"
+          className="group inline-flex items-baseline gap-0.5 text-ink focus:outline-none"
+        >
+          <span className="font-serif italic text-2xl tracking-tight">N</span>
+          <span className="font-sans font-semibold text-xl tracking-tight">C</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-accent ml-0.5 transition-transform duration-300 group-hover:scale-125" />
+        </a>
 
-          <div className="hidden md:flex items-center space-x-4">
-            <ThemeToggle />
-            <a href="https://github.com/erm111" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-              <Github size={20} />
-            </a>
-            <a href="https://www.linkedin.com/in/nnanyere-uzoma-004136203/" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-              <Linkedin size={20} />
-            </a>
-            <a href="mailto:uzomannanyere@gmail.com" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-              <Mail size={20} />
-            </a>
-          </div>
-
-          <div className="md:hidden flex items-center space-x-4">
-            <ThemeToggle />
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-1 rounded-full border border-hairline bg-surface/80 px-2 py-1">
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="group inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm text-ink-secondary hover:text-ink hover:bg-subtle transition-colors"
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+              <span className="font-mono text-[10px] text-ink-muted group-hover:text-accent transition-colors">
+                {item.index}
+              </span>
+              <span>{item.label}</span>
+            </a>
+          ))}
         </div>
-      </div>
 
-      {/* Mobile menu */}
+        {/* Right Controls */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <a
+            href="https://github.com/erm111"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-secondary hover:border-ink/40 hover:text-ink transition-colors"
+          >
+            <Github className="h-4 w-4" />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/nnanyere-uzoma-004136203/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-secondary hover:border-ink/40 hover:text-ink transition-colors"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
+          <ThemeToggle />
+          <a
+            href="#contact"
+            className="ml-1 inline-flex items-center gap-1 rounded-full bg-ink text-canvas px-4 py-2 text-xs font-medium tracking-wide hover:bg-accent hover:text-white transition-colors"
+          >
+            <span>Let&apos;s talk</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        {/* Mobile Controls */}
+        <div className="md:hidden flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMenuOpen}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink hover:border-ink/40 transition-colors"
+          >
+            {isMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer */}
       {isMenuOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white dark:bg-gray-900 shadow-lg">
-            <a href="#home" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
-            <a href="#about" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
-            <a href="#projects" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a>
-            <a href="#skills" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Skills</a>
-            <a href="#contact" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
+        <div className="md:hidden border-b border-hairline bg-canvas/95 backdrop-blur-md">
+          <div className="max-w-6xl mx-auto px-5 py-4 space-y-1">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center justify-between py-3 border-b border-hairline/60 last:border-b-0 text-ink hover:text-accent transition-colors"
+              >
+                <span className="text-base font-medium">{item.label}</span>
+                <span className="font-mono text-xs text-ink-muted">{item.index}</span>
+              </a>
+            ))}
+            <div className="pt-4 flex items-center gap-4 text-sm text-ink-secondary">
+              <a
+                href="https://github.com/erm111"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-ink"
+              >
+                <Github className="h-4 w-4" /> GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/nnanyere-uzoma-004136203/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-ink"
+              >
+                <Linkedin className="h-4 w-4" /> LinkedIn
+              </a>
+            </div>
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 
